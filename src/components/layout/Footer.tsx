@@ -5,12 +5,8 @@ import { Accordion, TextInput, Button } from "@mantine/core";
 import {
   IconBrandTwitter,
   IconBrandFacebook,
-  IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandYoutube,
-  IconMail,
-  IconPhone,
-  IconMapPin,
   IconArrowRight
 } from "@tabler/icons-react";
 

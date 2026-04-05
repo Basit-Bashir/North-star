@@ -7,12 +7,12 @@ import {
   Select, ActionIcon, Skeleton, Button, Group 
 } from "@mantine/core";
 import { 
-  IconFilter, IconLayoutGrid, IconList, IconX, IconSearch 
+  IconFilter, IconLayoutGrid, IconList, IconSearch 
 } from "@tabler/icons-react";
 import { products } from "@/lib/data/products";
 import ProductCard from "@/components/ui/ProductCard";
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+
 
 type SortOption = "featured" | "price-asc" | "price-desc" | "rating" | "newest";
 
@@ -86,6 +86,7 @@ export default function ProductsClient() {
   };
 
   // Debounced URL updates for RangeSlider
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const handler = setTimeout(() => syncUrl(), 400);
     return () => clearTimeout(handler);
@@ -276,7 +277,7 @@ export default function ProductsClient() {
                   <IconSearch size={64} className="text-hp-blue opacity-50" />
                 </div>
                 <h3 className="text-2xl font-black text-hp-navy mb-3">No products found</h3>
-                <p className="text-hp-gray max-w-md mb-8">We couldn't find any products matching your current filters. Try adjusting them or clear your filters to see all products.</p>
+                <p className="text-hp-gray max-w-md mb-8">We couldn&apos;t find any products matching your current filters. Try adjusting them or clear your filters to see all products.</p>
                 <Button onClick={clearFilters} color="blue" size="md" radius="xl" className="font-bold">
                   Clear All Filters
                 </Button>

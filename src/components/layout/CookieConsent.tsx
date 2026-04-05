@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button, Notification } from "@mantine/core";
+import { Button } from "@mantine/core";
 import { IconCookie } from "@tabler/icons-react";
 
 export default function CookieConsent() {

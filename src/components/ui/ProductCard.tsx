@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Modal, Button, Badge } from "@mantine/core";
+import { motion } from "framer-motion";
+import { Modal, Button } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { IconStar, IconStarFilled, IconShoppingCart, IconHeart, IconHeartFilled, IconEye, IconCheck } from "@tabler/icons-react";
+import { IconStar, IconStarFilled, IconShoppingCart, IconHeart, IconHeartFilled, IconEye } from "@tabler/icons-react";
 import { Product } from "@/types";
 import { useCartStore } from "@/lib/store/cart";
 import toast from "react-hot-toast";
@@ -26,7 +26,7 @@ const badgeColors: Record<string, string> = {
   "Top Rated": "bg-hp-cyan text-white",
 };
 
-export default function ProductCard({ product, index = 0, viewMode = "grid" }: ProductCardProps) {
+export default function ProductCard({ product, viewMode = "grid" }: ProductCardProps) {
   const addItem = useCartStore((s) => s.addItem);
   const [wishlist, setWishlist] = useState(false);
   const [opened, { open, close }] = useDisclosure(false);

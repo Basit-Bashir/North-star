@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Tabs, TextInput, Button, SegmentedControl, ActionIcon, Progress } from "@mantine/core";
 import { useIntersection } from "@mantine/hooks";
 import { 
-  IconStarFilled, IconStar, IconShoppingCart, IconHeart, 
+  IconStarFilled, IconStar, IconShoppingCart, 
   IconTruck, IconShieldCheck, IconRefresh, IconChevronRight, 
   IconCheck, IconMapPin, IconBrandWhatsapp, IconBrandTwitter, IconLink, Icon360,
   IconMinus, IconPlus, IconThumbUp
@@ -29,6 +29,7 @@ interface ProductDetailClientProps {
 export default function ProductDetailClient({ product, relatedProducts }: ProductDetailClientProps) {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
+  const viewedSlugs = useHistoryStore((s) => s.viewedSlugs);
 
   // States
   const [selectedImage, setSelectedImage] = useState(0);
@@ -391,17 +392,17 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
         )}
 
         {/* ── Recently Viewed ───────────────────────────────── */}
-        {useHistoryStore((s) => s.viewedSlugs).filter(slug => slug !== product.slug).length > 0 && (
+        {viewedSlugs.filter(slug => slug !== product.slug).length > 0 && (
           <section className="mt-16">
             <h2 className="text-2xl sm:text-3xl font-black text-hp-navy mb-8 border-b border-gray-100 pb-4">
               Recently Viewed
             </h2>
             <div className="flex overflow-x-auto gap-6 pb-8 scrollbar-hide snap-x">
-              {useHistoryStore((s) => s.viewedSlugs)
-                .filter((slug) => slug !== product.slug) // Exclude current hardware natively
+              {viewedSlugs
+                .filter((slug) => slug !== product.slug)
                 .map((slug) => products.find((p) => p.slug === slug))
-                .filter(Boolean)
-                .map((p: any, i: number) => (
+                .filter((p): p is Product => Boolean(p))
+                .map((p, i: number) => (
                   <div key={p.id} className="w-[85vw] sm:w-[350px] shrink-0 snap-center">
                     <ProductCard product={p} index={i} />
                   </div>

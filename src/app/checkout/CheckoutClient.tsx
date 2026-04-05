@@ -5,14 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Stepper, TextInput, Select, Radio, Button, Group, Card, Text, Divider, Skeleton } from "@mantine/core";
+import { Stepper, TextInput, Select, Radio, Button } from "@mantine/core";
 import { useCartStore } from "@/lib/store/cart";
 import { 
   IconCheck, IconMapPin, IconCreditCard, IconTruckDelivery, IconShieldCheck, 
   IconUser, IconMail, IconPhone, IconBuilding, IconBuildingSkyscraper, IconReceipt2,
   IconQrcode
 } from "@tabler/icons-react";
-import toast from "react-hot-toast";
+
 import { cn } from "@/lib/utils";
 
 const indianStates = [
@@ -34,18 +34,18 @@ export default function CheckoutClient() {
   const [paymentMethod, setPaymentMethod] = useState('upi');
 
   // Order Details explicitly cached locally before clearing cart
-  const [finalOrder, setFinalOrder] = useState<any>(null);
+  const [finalOrder, setFinalOrder] = useState<{ number: number; items: typeof items; total: number; deliveryDate: string } | null>(null);
 
   useEffect(() => setMounted(true), []);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (activeStep === 2 && items.length > 0) {
-      // Transitioning specifically to Step 3 - Wipe payload
       const orderSubtotal = items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
       const deliveryFee = deliveryType === 'express' ? 199 : 0;
       const orderTotal = orderSubtotal + deliveryFee + (orderSubtotal * 0.18);
       
-      const orderNumber = Math.floor(10000000 + Math.random() * 90000000); // 8 Digit
+      const orderNumber = Math.floor(10000000 + Math.random() * 90000000);
       
       const date = new Date();
       date.setDate(date.getDate() + (deliveryType === 'express' ? 1 : 4));
@@ -68,7 +68,7 @@ export default function CheckoutClient() {
     return null;
   }
 
-  const subtotal = activeStep === 2 && finalOrder ? finalOrder.items.reduce((acc: any, item: any) => acc + item.product.price * item.quantity, 0) : items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
+  const subtotal = activeStep === 2 && finalOrder ? finalOrder.items.reduce((acc: number, item: { product: { price: number }; quantity: number }) => acc + item.product.price * item.quantity, 0) : items.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
   const deliveryStr = deliveryType === 'express' ? 199 : 0;
   const gst = subtotal * 0.18;
   const total = subtotal + deliveryStr + gst;
@@ -239,7 +239,7 @@ export default function CheckoutClient() {
                     </div>
                     <div>
                       <span className="block text-sm font-semibold text-hp-gray mb-3 pb-2 border-b border-gray-200">Items ({finalOrder.items.length}):</span>
-                      {finalOrder.items.map((it: any, i: number) => (
+                      {finalOrder.items.map((it: { product: { name: string; price: number }; quantity: number }, i: number) => (
                         <div key={i} className="flex justify-between text-sm mb-2">
                            <span className="font-bold text-hp-dark line-clamp-1 flex-1 pr-4">{it.quantity}x {it.product.name}</span>
                            <span className="font-semibold text-hp-gray">₹{(it.product.price * it.quantity).toLocaleString("en-IN")}</span>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+
 import { motion, AnimatePresence } from "framer-motion";
 import { TextInput, Button, ActionIcon } from "@mantine/core";
 import { useCartStore } from "@/lib/store/cart";
@@ -13,8 +13,7 @@ import { products } from "@/lib/data/products";
 import ProductCard from "@/components/ui/ProductCard";
 
 export default function CartClient() {
-  const router = useRouter();
-  const { items, removeItem, updateQuantity, clearCart } = useCartStore();
+  const { items, removeItem, updateQuantity } = useCartStore();
   
   // To avoid hydration mismatch resulting from Zustand mapping locally
   const [mounted, setMounted] = useState(false);
@@ -58,7 +57,7 @@ export default function CartClient() {
             </svg>
           </div>
           <h2 className="text-2xl font-black text-hp-navy mb-3">Your cart is empty</h2>
-          <p className="text-hp-gray mb-8 leading-relaxed">Looks like you haven't added anything to your cart yet. Explore our latest products and deals!</p>
+          <p className="text-hp-gray mb-8 leading-relaxed">Looks like you haven&apos;t added anything to your cart yet. Explore our latest products and deals!</p>
           <Button component={Link} href="/products" size="lg" radius="xl" color="#0096D6" className="w-full font-bold shadow-lg shadow-hp-blue/20">
             Start Shopping
           </Button>
