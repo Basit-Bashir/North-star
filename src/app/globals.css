@@ -3,25 +3,184 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* HP Brand Colors */
+  --hp-blue: #0096D6;
+  --hp-navy: #002D72;
+  --hp-light-blue: #E8F4FB;
+  --hp-cyan: #00B4D8;
+  --hp-white: #FFFFFF;
+  --hp-dark: #333333;
+  --hp-gray: #767676;
+  --hp-light-gray: #F5F5F5;
+  --hp-success: #2ECC71;
+  --hp-warning: #FF6B35;
+
+  /* Semantic Colors */
+  --background: #FFFFFF;
+  --foreground: #333333;
+  --muted: #767676;
+  --border: #E5E7EB;
+  --card: #FFFFFF;
+  --card-hover: #F5F5F5;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #0096D6 0%, #002D72 100%);
+  --gradient-light: linear-gradient(135deg, #E8F4FB 0%, #FFFFFF 100%);
+  --gradient-cyan: linear-gradient(135deg, #00B4D8 0%, #0096D6 100%);
+  --gradient-hero: linear-gradient(160deg, #002D72 0%, #0096D6 50%, #00B4D8 100%);
+
+  /* Spacing */
+  --container-padding: 1.5rem;
+  --section-gap: 5rem;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Base Styles ──────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-overflow-scrolling: touch; /* Allow smooth momentum touch arrays primarily targeting iOS limits natively */
+}
+
+/* ── Accessibility ──────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--hp-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Standard Touch Targets Constraints */
+button, a {
+  min-height: 44px;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
 
 body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
 }
+
+/* ── Custom Scrollbar ─────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--hp-light-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--hp-blue), var(--hp-navy));
+  border-radius: 4px;
+  transition: background var(--transition-base);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--hp-cyan), var(--hp-blue));
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--hp-blue) var(--hp-light-gray);
+}
+
+/* ── Selection Styling ────────────────────────────────── */
+
+::selection {
+  background: rgba(0, 150, 214, 0.2);
+  color: var(--hp-navy);
+}
+
+/* ── Focus Styling ────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--hp-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Utility Classes ──────────────────────────────────── */
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(0, 45, 114, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hp-text-gradient {
+    background: linear-gradient(135deg, #0096D6, #002D72);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hp-border-gradient {
+    border: 2px solid transparent;
+    background-image: linear-gradient(white, white), linear-gradient(135deg, #0096D6, #002D72);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+/* ── Mantine Overrides ────────────────────────────────── */
+
+.mantine-Button-root {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.mantine-TextInput-input:focus,
+.mantine-NumberInput-input:focus,
+.mantine-Select-input:focus,
+.mantine-Textarea-input:focus {
+  border-color: var(--hp-blue);
 }
